@@ -1,4 +1,4 @@
-package com.goit.spring.api.dto;
+package com.goit.spring.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

@@ -1,4 +1,4 @@
-package com.goit.spring.api.dto;
+package com.goit.spring.dto;
 
 public class NoteResponse {
     private Long id;

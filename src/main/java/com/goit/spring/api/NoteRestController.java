@@ -1,7 +1,7 @@
 package com.goit.spring.api;
 
-import com.goit.spring.api.dto.NoteRequestDto;
-import com.goit.spring.api.dto.NoteResponse;
+import com.goit.spring.dto.NoteRequestDto;
+import com.goit.spring.dto.NoteResponse;
 import com.goit.spring.entity.Note;
 import com.goit.spring.service.NoteService;
 import jakarta.validation.Valid;
