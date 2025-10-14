@@ -1,6 +1,7 @@
 package com.goit.spring.api;
 
 import com.goit.spring.api.dto.NoteCreateRequest;
+import com.goit.spring.api.dto.NoteRequestDto;
 import com.goit.spring.api.dto.NoteResponse;
 import com.goit.spring.api.dto.NoteUpdateRequest;
 import com.goit.spring.entity.Note;
@@ -33,7 +34,7 @@ public class NoteRestController {
     }
 
     @PostMapping
-    public ResponseEntity<NoteResponse> create(@Valid @RequestBody NoteCreateRequest req) {
+    public ResponseEntity<NoteResponse> create(@Valid @RequestBody NoteRequestDto req) {
         Note n = new Note();
         n.setTitle(req.getTitle());
         n.setContent(req.getContent());
@@ -50,8 +51,9 @@ public class NoteRestController {
     public List<NoteResponse> list() {
         return service.listAll().stream().map(this::toResponse).toList();
     }
+
     @PutMapping("/{id}")
-    public NoteResponse update(@PathVariable Long id, @Valid @RequestBody NoteUpdateRequest req) {
+    public NoteResponse update(@PathVariable Long id, @Valid @RequestBody NoteRequestDto req) {
         Note n = new Note();
         n.setId(id);
         n.setTitle(req.getTitle());
@@ -59,8 +61,9 @@ public class NoteRestController {
         service.update(n);
         return toResponse(service.getById(id));
     }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete (@PathVariable Long id){
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
 
