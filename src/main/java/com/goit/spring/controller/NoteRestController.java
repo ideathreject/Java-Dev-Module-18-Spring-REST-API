@@ -1,4 +1,4 @@
-package com.goit.spring.api;
+package com.goit.spring.controller;
 
 import com.goit.spring.dto.NoteRequestDto;
 import com.goit.spring.dto.NoteResponse;
